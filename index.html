@@ -1,13 +1,1460 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>financial-fortress</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Financial Fortress 2026 - Build Your Wealth</title>
+    <style>
+        * {
+            border-color: hsl(214.3 31.8% 91.4%);
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+            color: hsl(222.2 84% 4.9%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.5s ease;
+        }
+
+        .animate-slide-down {
+            animation: slideDown 0.5s ease;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Gradient backgrounds */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%) 0%, hsl(262.1 83.3% 57.8%) 100%);
+        }
+
+        .bg-gradient-success {
+            background: linear-gradient(135deg, hsl(142.1 76.2% 36.3%) 0%, hsl(142.1 70.6% 45.3%) 100%);
+        }
+
+        .bg-gradient-warning {
+            background: linear-gradient(135deg, hsl(47.9 95.8% 53.1%) 0%, hsl(32.1 94.6% 43.7%) 100%);
+        }
+
+        .bg-gradient-danger {
+            background: linear-gradient(135deg, hsl(0 84.2% 60.2%) 0%, hsl(0 72.2% 50.6%) 100%);
+        }
+
+        /* Fortress layers with better gradients */
+        .fortress-layer {
+            position: absolute;
+            width: 100%;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .fortress-layer.locked {
+            opacity: 0.3;
+            filter: grayscale(100%);
+        }
+
+        .fortress-layer.unlocked {
+            opacity: 1;
+            filter: grayscale(0%);
+            animation: slideUp 0.5s ease;
+        }
+
+        .layer-foundation {
+            bottom: 0;
+            height: 25%;
+            background: linear-gradient(to top, hsl(28 84% 40%), hsl(28 84% 50%));
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+
+        .layer-wall {
+            bottom: 25%;
+            height: 25%;
+            background: linear-gradient(to top, hsl(0 0% 40%), hsl(0 0% 50%));
+        }
+
+        .layer-watchtower {
+            bottom: 50%;
+            height: 25%;
+            background: linear-gradient(to top, hsl(207 90% 54%), hsl(199 89% 48%));
+        }
+
+        .layer-citadel {
+            bottom: 75%;
+            height: 25%;
+            background: linear-gradient(to top, hsl(48 100% 50%), hsl(38 92% 50%));
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: hsl(210 40% 96.1%);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: hsl(215.4 16.3% 46.9%);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: hsl(215.3 25% 26.7%);
+        }
+
+        /* Range input styling - Mobile optimized */
+        input[type="range"] {
+            width: 100%;
+            height: 0.75rem;
+            background: hsl(210 40% 96.1%);
+            border-radius: 0.5rem;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            background: hsl(221.2 83.2% 53.3%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: hsl(221.2 83.2% 53.3%);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button variants - Touch-friendly */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+            outline: none;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.95rem;
+            touch-action: manipulation;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid hsl(221.2 83.2% 53.3%);
+            outline-offset: 2px;
+        }
+
+        .btn:disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .btn-primary {
+            background: hsl(221.2 83.2% 53.3%);
+            color: hsl(210 40% 98%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover {
+            background: rgba(63, 81, 181, 0.9);
+        }
+
+        .btn-secondary {
+            background: hsl(210 40% 96.1%);
+            color: hsl(222.2 47.4% 11.2%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(229, 231, 235, 0.8);
+        }
+
+        .btn-destructive {
+            background: hsl(0 84.2% 60.2%);
+            color: hsl(210 40% 98%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-destructive:hover {
+            background: rgba(239, 68, 68, 0.9);
+        }
+
+        .btn-outline {
+            border: 2px solid hsl(214.3 31.8% 91.4%);
+            background: hsl(0 0% 100%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-outline:hover {
+            background: hsl(210 40% 96.1%);
+            color: hsl(222.2 47.4% 11.2%);
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Card styles - Mobile optimized */
+        .card {
+            border-radius: 0.5rem;
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            background: hsl(0 0% 100%);
+            color: hsl(222.2 84% 4.9%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .card-description {
+            font-size: 0.875rem;
+            color: hsl(215.4 16.3% 46.9%);
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* Input styles - Touch-friendly */
+        input[type="number"],
+        input[type="text"],
+        select {
+            display: flex;
+            height: 3rem;
+            width: 100%;
+            border-radius: 0.375rem;
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            background: hsl(0 0% 100%);
+            padding: 0.5rem 0.75rem;
+            font-size: 1rem;
+            color: hsl(222.2 84% 4.9%);
+        }
+
+        input[type="number"]::file-selector-button,
+        input[type="text"]::file-selector-button,
+        select::file-selector-button {
+            border: none;
+            background: transparent;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        input[type="number"]::placeholder,
+        input[type="text"]::placeholder,
+        select::placeholder {
+            color: hsl(215.4 16.3% 46.9%);
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px hsl(0 0% 100%), 0 0 0 4px hsl(221.2 83.2% 53.3%);
+        }
+
+        input[type="number"]:disabled,
+        input[type="text"]:disabled,
+        select:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* Modal styles - Mobile optimized */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem 1rem 0 0;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.25rem 0.75rem;
+            border-bottom: 1px solid hsl(214.3 31.8% 91.4%);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.25rem 1.25rem;
+            border-top: 1px solid hsl(214.3 31.8% 91.4%);
+            display: flex;
+            gap: 0.75rem;
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .modal-footer .btn {
+            flex: 1;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: #666;
+            cursor: pointer;
+            padding: 0;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            touch-action: manipulation;
+        }
+
+        .close-btn:hover {
+            background: hsl(210 40% 96.1%);
+        }
+
+        /* Goal card styles - Mobile optimized */
+        .goal-card {
+            border-radius: 0.5rem;
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            background: hsl(0 0% 100%);
+            color: hsl(222.2 84% 4.9%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .goal-card.completed {
+            background: linear-gradient(to bottom right, #f0fdf4, #f0fdf4);
+            border-color: #86efac;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .goal-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%) 0%, hsl(262.1 83.3% 57.8%) 100%);
+        }
+
+        .goal-status {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-completed {
+            background: hsl(142.1 76.2% 36.3%);
+            color: white;
+        }
+
+        .status-building {
+            background: hsl(47.9 95.8% 53.1%);
+            color: hsl(222.2 84% 4.9%);
+        }
+
+        .status-locked {
+            background: hsl(215.4 16.3% 46.9%);
+            color: white;
+        }
+
+        .goal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: hsl(222.2 84% 4.9%);
+        }
+
+        .goal-description {
+            font-size: 0.875rem;
+            color: hsl(215.4 16.3% 46.9%);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .progress-container {
+            margin-bottom: 1rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: hsl(210 40% 96.1%);
+            border-radius: 5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, hsl(142.1 76.2% 36.3%), hsl(142.1 70.6% 45.3%));
+            transition: width 0.5s ease;
+            border-radius: 5rem;
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .goal-actions .btn {
+            flex: 1;
+        }
+
+        /* Stats card - Mobile optimized */
+        .stat-card {
+            border-radius: 0.5rem;
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            background: hsl(0 0% 100%);
+            color: hsl(222.2 84% 4.9%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: hsl(215.4 16.3% 46.9%);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Fortress container - Mobile optimized */
+        .fortress-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-width: 100%;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Achievement popup - Mobile optimized */
+        .achievement-popup {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, hsl(142.1 76.2% 36.3%) 0%, hsl(142.1 70.6% 45.3%) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            transition: top 0.5s ease;
+            font-weight: 600;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .achievement-popup.active {
+            top: 20px;
+        }
+
+        /* Input group - Mobile optimized */
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: hsl(222.2 84% 4.9%);
+        }
+
+        /* Tab styles - Mobile optimized */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 1.5rem;
+            background: hsl(210 40% 96.1%);
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: max-content;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: hsl(215.4 16.3% 46.9%);
+            white-space: nowrap;
+            touch-action: manipulation;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: hsl(221.2 83.2% 53.3%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Summary grid - Mobile optimized */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tools grid - Mobile optimized */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        /* Container padding - Mobile optimized */
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Section spacing */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        /* Header - Mobile optimized */
+        .header {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%) 0%, hsl(262.1 83.3% 57.8%) 100%);
+            color: white;
+            margin-bottom: 1.5rem;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        /* Allocation results - Mobile optimized */
+        .allocation-results {
+            background: hsl(210 40% 96.1%);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .allocation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .allocation-item:last-child {
+            border-bottom: none;
+        }
+
+        .allocation-label {
+            font-size: 0.875rem;
+            color: hsl(222.2 84% 4.9%);
+            font-weight: 500;
+        }
+
+        .allocation-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: hsl(221.2 83.2% 53.3%);
+        }
+
+        /* SIP Results - Mobile optimized */
+        .sip-results {
+            background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%) 0%, hsl(262.1 83.3% 57.8%) 100%);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            color: white;
+            text-align: center;
+        }
+
+        .sip-results h4 {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sip-results .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .sip-results .subtext {
+            font-size: 0.875rem;
+            opacity: 0.85;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 640px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .modal-content {
+                max-width: 500px;
+                border-radius: 1rem;
+                margin: auto;
+            }
+
+            .modal {
+                align-items: center;
+                padding: 1rem;
+            }
+
+            .fortress-container {
+                max-width: 500px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .summary-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .header h1 {
+                font-size: 2.25rem;
+            }
+
+            .header p {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Prevent zoom on input focus (iOS) */
+        @supports (-webkit-touch-callout: none) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🏰 Financial Fortress 2026</h1>
+        <p>Build your wealth layer by layer</p>
+    </div>
+
+    <div class="container">
+        <!-- Quick Summary Section -->
+        <div class="section">
+            <div class="summary-grid" id="summaryGrid">
+                <div class="stat-card">
+                    <span class="stat-value" id="summaryCompleted">0</span>
+                    <span class="stat-label">Goals Done</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="summaryTotal">10</span>
+                    <span class="stat-label">Total Goals</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="fortressLevel">0</span>
+                    <span class="stat-label">Fortress %</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="summaryLayers">0/4</span>
+                    <span class="stat-label">Layers</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('fortress')">🏰 Fortress</button>
+            <button class="tab-btn" onclick="switchTab('goals')">🎯 Goals</button>
+            <button class="tab-btn" onclick="switchTab('finance')">💰 Finance</button>
+            <button class="tab-btn" onclick="switchTab('tools')">🛠️ Tools</button>
+        </div>
+
+        <!-- Fortress Tab -->
+        <div id="fortressTab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Your Financial Fortress</h2>
+                    <p class="card-description">Complete goals to unlock each layer</p>
+                </div>
+                <div class="card-content">
+                    <div class="fortress-container">
+                        <div class="fortress-layer layer-citadel locked" data-level="4"></div>
+                        <div class="fortress-layer layer-watchtower locked" data-level="3"></div>
+                        <div class="fortress-layer layer-wall locked" data-level="2"></div>
+                        <div class="fortress-layer layer-foundation locked" data-level="1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals Tab -->
+        <div id="goalsTab" class="tab-content">
+            <div id="goalsGrid"></div>
+        </div>
+
+        <!-- Finance Tab -->
+        <div id="financeTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Monthly Cash Flow</h2>
+                    <p class="card-description">Track your income and expenses</p>
+                </div>
+                <div class="card-content">
+                    <div class="stat-card bg-gradient-success" style="color: white; margin-bottom: 0.75rem;">
+                        <span class="stat-label" style="color: rgba(255,255,255,0.9);">Monthly Income</span>
+                        <span class="stat-value" style="font-size: 2rem;">₹<span id="income">0</span></span>
+                    </div>
+                    <div class="stat-card bg-gradient-warning" style="color: white; margin-bottom: 0.75rem;">
+                        <span class="stat-label" style="color: rgba(255,255,255,0.9);">Monthly Expenses</span>
+                        <span class="stat-value" style="font-size: 2rem;">₹<span id="expenses">0</span></span>
+                    </div>
+                    <div class="stat-card bg-gradient-primary" style="color: white;">
+                        <span class="stat-label" style="color: rgba(255,255,255,0.9);">Monthly Surplus</span>
+                        <span class="stat-value" style="font-size: 2rem;">₹<span id="surplus">0</span></span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="openFinanceModal()">
+                        ✏️ Update Finances
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Tab -->
+        <div id="toolsTab" class="tab-content">
+            <div class="tools-grid">
+                <!-- 50-30-20 Calculator -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">50-30-20 Budget</h3>
+                        <p class="card-description">Split your income wisely</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-group">
+                            <label>Monthly Income (₹)</label>
+                            <input type="number" id="allocationIncome" value="50000" oninput="updateAllocation()">
+                        </div>
+                        <div class="allocation-results">
+                            <div class="allocation-item">
+                                <span class="allocation-label">50% Needs</span>
+                                <span class="allocation-value">₹<span id="needs">25000</span></span>
+                            </div>
+                            <div class="allocation-item">
+                                <span class="allocation-label">30% Wants</span>
+                                <span class="allocation-value">₹<span id="wants">15000</span></span>
+                            </div>
+                            <div class="allocation-item">
+                                <span class="allocation-label">20% Savings</span>
+                                <span class="allocation-value">₹<span id="savings">10000</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIP Calculator -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">SIP Calculator</h3>
+                        <p class="card-description">Plan your investments</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-group">
+                            <label>Monthly Investment (₹)</label>
+                            <input type="number" id="sipAmount" value="5000" oninput="updateSIPCalc()">
+                        </div>
+                        <div class="input-group">
+                            <label>Time Period: <span id="sipYears">10</span> years</label>
+                            <input type="range" id="sipYearsSlider" min="1" max="30" value="10" oninput="updateSIPCalc()">
+                        </div>
+                        <div class="input-group">
+                            <label>Expected Return: <span id="sipReturn">12</span>% p.a.</label>
+                            <input type="range" id="sipReturnSlider" min="1" max="20" value="12" oninput="updateSIPCalc()">
+                        </div>
+                        <div class="sip-results">
+                            <h4>Estimated Returns</h4>
+                            <div class="amount">₹<span id="sipResult">11,61,695</span></div>
+                            <div class="subtext">
+                                Invested: ₹<span id="sipInvested">6,00,000</span><br>
+                                Gains: ₹<span id="sipGains">5,61,695</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Progress</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalContent"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProgress()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finance Modal -->
+    <div id="financeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Finances</h3>
+                <button class="close-btn" onclick="closeFinanceModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Monthly Income (₹)</label>
+                    <input type="number" id="newIncome" placeholder="Enter your monthly income">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Expenses (₹)</label>
+                    <input type="number" id="newExpenses" placeholder="Enter your monthly expenses">
+                </div>
+                <div class="stat-card" id="surplusPreview" style="display: none; margin-top: 1rem;">
+                    <span class="stat-label">Your Monthly Surplus</span>
+                    <span class="stat-value" style="font-size: 1.5rem;">₹<span id="previewSurplus">0</span></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeFinanceModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveFinances()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div id="achievementPopup" class="achievement-popup">
+        <span id="achievementText">🎉 Achievement Unlocked!</span>
+    </div>
+
+    <script>
+        // Financial goals data
+        let goals = [
+            // Layer 1: Foundation (Emergency Fund & Insurance)
+            {
+                id: 'emergency-fund',
+                title: 'Emergency Fund',
+                description: '3-6 months of expenses saved',
+                details: 'Build a safety net for unexpected expenses like medical emergencies, job loss, or urgent repairs.',
+                icon: '🛡️',
+                layer: 1,
+                target: 300000,
+                current: 0,
+                isBoolean: false
+            },
+            {
+                id: 'health-insurance',
+                title: 'Health Insurance',
+                description: 'Comprehensive coverage for family',
+                details: 'Get health insurance with at least ₹10L coverage for your family. Include critical illness rider.',
+                icon: '🏥',
+                layer: 1,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+            {
+                id: 'term-insurance',
+                title: 'Term Life Insurance',
+                description: '10-15x annual income coverage',
+                details: 'Pure term insurance (not investment plans) with coverage of 10-15 times your annual income.',
+                icon: '👨‍👩‍👧‍👦',
+                layer: 1,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+
+            // Layer 2: Wall (Debt Management)
+            {
+                id: 'high-interest-debt',
+                title: 'High Interest Debt',
+                description: 'Clear all credit card & personal loans',
+                details: 'Pay off credit cards, personal loans, and other high-interest debt (>12% interest).',
+                icon: '💳',
+                layer: 2,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+            {
+                id: 'good-debt-plan',
+                title: 'Good Debt Strategy',
+                description: 'Home/education loan optimization',
+                details: 'Have a clear plan for home loans or education loans. Consider prepayment strategies.',
+                icon: '🏠',
+                layer: 2,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+
+            // Layer 3: Watchtower (Retirement & Long-term Goals)
+            {
+                id: 'retirement-corpus',
+                title: 'Retirement Fund',
+                description: 'Start building your retirement corpus',
+                details: 'Invest in PPF, NPS, or retirement mutual funds. Target: 25x annual expenses by retirement.',
+                icon: '🏖️',
+                layer: 3,
+                target: 500000,
+                current: 0,
+                isBoolean: false
+            },
+            {
+                id: 'child-education',
+                title: 'Child Education Fund',
+                description: 'Save for higher education',
+                details: 'Start a dedicated fund for your children\'s higher education using equity mutual funds or child plans.',
+                icon: '🎓',
+                layer: 3,
+                target: 500000,
+                current: 0,
+                isBoolean: false
+            },
+            {
+                id: 'diversified-portfolio',
+                title: 'Diversified Portfolio',
+                description: 'Balanced asset allocation',
+                details: 'Have investments across equity (60%), debt (30%), and gold (10%). Rebalance annually.',
+                icon: '📊',
+                layer: 3,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+
+            // Layer 4: Citadel (Wealth & Freedom)
+            {
+                id: 'passive-income',
+                title: 'Passive Income Stream',
+                description: 'Generate ₹25K+ monthly passive income',
+                details: 'Build passive income through dividends, rental income, or systematic withdrawal plans.',
+                icon: '💰',
+                layer: 4,
+                target: 1,
+                current: 0,
+                isBoolean: true
+            },
+            {
+                id: 'financial-freedom',
+                title: 'Financial Independence',
+                description: 'Corpus that covers all expenses',
+                details: 'Build a corpus where 4% withdrawal can cover your annual expenses (25x rule).',
+                icon: '🎯',
+                layer: 4,
+                target: 5000000,
+                current: 0,
+                isBoolean: false
+            }
+        ];
+
+        let currentGoalId = null;
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Update quick summary
+        function updateQuickSummary() {
+            const completed = goals.filter(g => 
+                g.isBoolean ? g.current === 1 : g.current >= g.target
+            ).length;
+            
+            let completedLayers = 0;
+            for (let i = 1; i <= 4; i++) {
+                const layerGoals = goals.filter(g => g.layer === i);
+                const layerComplete = layerGoals.every(g => 
+                    g.isBoolean ? g.current === 1 : g.current >= g.target
+                );
+                if (layerComplete) completedLayers++;
+            }
+
+            document.getElementById('summaryCompleted').textContent = completed;
+            document.getElementById('summaryTotal').textContent = goals.length;
+            document.getElementById('summaryLayers').textContent = `${completedLayers}/4`;
+        }
+
+        // Update 50-30-20 allocation
+        function updateAllocation() {
+            const income = parseInt(document.getElementById('allocationIncome').value) || 0;
+            document.getElementById('needs').textContent = Math.round(income * 0.5).toLocaleString('en-IN');
+            document.getElementById('wants').textContent = Math.round(income * 0.3).toLocaleString('en-IN');
+            document.getElementById('savings').textContent = Math.round(income * 0.2).toLocaleString('en-IN');
+        }
+
+        // Update SIP calculator
+        function updateSIPCalc() {
+            const monthly = parseInt(document.getElementById('sipAmount').value) || 0;
+            const years = parseInt(document.getElementById('sipYearsSlider').value);
+            const rate = parseInt(document.getElementById('sipReturnSlider').value);
+
+            document.getElementById('sipYears').textContent = years;
+            document.getElementById('sipReturn').textContent = rate;
+
+            const months = years * 12;
+            const monthlyRate = rate / 12 / 100;
+            
+            const futureValue = monthly * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate * (1 + monthlyRate);
+            const invested = monthly * months;
+            const gains = futureValue - invested;
+
+            document.getElementById('sipResult').textContent = Math.round(futureValue).toLocaleString('en-IN');
+            document.getElementById('sipInvested').textContent = Math.round(invested).toLocaleString('en-IN');
+            document.getElementById('sipGains').textContent = Math.round(gains).toLocaleString('en-IN');
+        }
+
+        // Finance modal functions
+        function openFinanceModal() {
+            const currentIncome = parseInt(document.getElementById('income').textContent.replace(/,/g, ''));
+            const currentExpenses = parseInt(document.getElementById('expenses').textContent.replace(/,/g, ''));
+            
+            document.getElementById('newIncome').value = !isNaN(currentIncome) ? currentIncome : '';
+            document.getElementById('newExpenses').value = !isNaN(currentExpenses) ? currentExpenses : '';
+            document.getElementById('financeModal').classList.add('active');
+            updateSurplusPreview();
+        }
+
+        function closeFinanceModal() {
+            document.getElementById('financeModal').classList.remove('active');
+        }
+
+        function updateSurplusPreview() {
+            const income = parseInt(document.getElementById('newIncome').value) || 0;
+            const expenses = parseInt(document.getElementById('newExpenses').value) || 0;
+            
+            if (income > 0 && expenses > 0) {
+                const surplus = income - expenses;
+                document.getElementById('previewSurplus').textContent = surplus.toLocaleString('en-IN');
+                document.getElementById('surplusPreview').style.display = 'block';
+                
+                if (surplus < 0) {
+                    document.getElementById('surplusPreview').style.background = 'linear-gradient(135deg, hsl(0 84.2% 60.2%) 0%, hsl(0 72.2% 50.6%) 100%)';
+                } else {
+                    document.getElementById('surplusPreview').style.background = 'linear-gradient(135deg, hsl(142.1 76.2% 36.3%) 0%, hsl(142.1 70.6% 45.3%) 100%)';
+                }
+            } else {
+                document.getElementById('surplusPreview').style.display = 'none';
+            }
+        }
+
+        function saveFinances() {
+            const income = parseInt(document.getElementById('newIncome').value);
+            const expenses = parseInt(document.getElementById('newExpenses').value);
+            
+            if (income > 0 && expenses > 0) {
+                document.getElementById('income').textContent = income.toLocaleString('en-IN');
+                document.getElementById('expenses').textContent = expenses.toLocaleString('en-IN');
+                updateSurplus();
+                saveData();
+                closeFinanceModal();
+                
+                const popup = document.getElementById('achievementPopup');
+                document.getElementById('achievementText').textContent = '✅ Finances updated successfully!';
+                popup.classList.add('active');
+                
+                setTimeout(() => {
+                    popup.classList.remove('active');
+                }, 3000);
+            } else {
+                alert('Please enter valid amounts for both income and expenses.');
+            }
+        }
+
+        // Add event listeners for real-time surplus preview
+        document.addEventListener('DOMContentLoaded', function() {
+            const incomeInput = document.getElementById('newIncome');
+            const expensesInput = document.getElementById('newExpenses');
+            
+            if (incomeInput) {
+                incomeInput.addEventListener('input', updateSurplusPreview);
+            }
+            if (expensesInput) {
+                expensesInput.addEventListener('input', updateSurplusPreview);
+            }
+        });
+
+        // Load saved data
+        function loadData() {
+            const saved = localStorage.getItem('fortressData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                goals.forEach((goal, index) => {
+                    if (data.goals[index]) {
+                        goal.current = data.goals[index].current;
+                    }
+                });
+                if (data.income !== undefined) document.getElementById('income').textContent = data.income.toLocaleString('en-IN');
+                if (data.expenses !== undefined) document.getElementById('expenses').textContent = data.expenses.toLocaleString('en-IN');
+            }
+            updateSurplus();
+            renderGoals();
+            updateFortress();
+        }
+
+        function saveData() {
+            const data = {
+                goals: goals,
+                income: parseInt(document.getElementById('income').textContent.replace(/,/g, '')),
+                expenses: parseInt(document.getElementById('expenses').textContent.replace(/,/g, ''))
+            };
+            localStorage.setItem('fortressData', JSON.stringify(data));
+        }
+
+        function updateSurplus() {
+            const income = parseInt(document.getElementById('income').textContent.replace(/,/g, ''));
+            const expenses = parseInt(document.getElementById('expenses').textContent.replace(/,/g, ''));
+            const surplus = income - expenses;
+            document.getElementById('surplus').textContent = surplus.toLocaleString('en-IN');
+        }
+
+        function renderGoals() {
+            const grid = document.getElementById('goalsGrid');
+            grid.innerHTML = '';
+
+            goals.forEach(goal => {
+                const progress = goal.isBoolean ? (goal.current === 1 ? 100 : 0) : (goal.current / goal.target * 100);
+                const isCompleted = progress >= 100;
+                const status = isCompleted ? 'completed' : (goal.current > 0 ? 'building' : 'locked');
+
+                const card = document.createElement('div');
+                card.className = `goal-card ${isCompleted ? 'completed' : ''}`;
+                card.innerHTML = `
+                    <div class="goal-header">
+                        <div class="goal-icon">${goal.icon}</div>
+                        <div class="goal-status status-${status}">
+                            ${status === 'completed' ? '✓ Done' : status === 'building' ? '🔨 Building' : '🔒 Locked'}
+                        </div>
+                    </div>
+                    <div class="goal-title">${goal.title}</div>
+                    <div class="goal-description">${goal.description}</div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>${goal.isBoolean ? (goal.current === 1 ? 'Completed' : 'Not Started') : `₹${goal.current.toLocaleString('en-IN')}`}</span>
+                            <span>${goal.isBoolean ? '' : `₹${goal.target.toLocaleString('en-IN')}`}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min(progress, 100)}%"></div>
+                        </div>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="btn btn-primary" onclick="openProgressModal('${goal.id}')" ${isCompleted ? 'disabled' : ''}>
+                            ${isCompleted ? '✓ Completed' : '+ Update'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            updateQuickSummary();
+        }
+
+        function openProgressModal(goalId) {
+            currentGoalId = goalId;
+            const goal = goals.find(g => g.id === goalId);
+            const modal = document.getElementById('progressModal');
+            const content = document.getElementById('modalContent');
+
+            if (goal.isBoolean) {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>Mark "${goal.title}" as completed?</label>
+                        <p style="color: #666; font-size: 0.9em; margin-top: 10px;">${goal.details}</p>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>Current Amount Saved</label>
+                        <input type="number" id="progressAmount" value="${goal.current}" 
+                               placeholder="Enter amount in ₹" min="0" max="${goal.target}">
+                        <p style="color: #666; font-size: 0.9em; margin-top: 10px;">${goal.details}</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('progressModal').classList.remove('active');
+            currentGoalId = null;
+        }
+
+        function saveProgress() {
+            const goal = goals.find(g => g.id === currentGoalId);
+            const wasCompleted = goal.isBoolean ? goal.current === 1 : goal.current >= goal.target;
+
+            if (goal.isBoolean) {
+                goal.current = 1;
+            } else {
+                const amount = parseInt(document.getElementById('progressAmount').value) || 0;
+                goal.current = Math.min(amount, goal.target);
+            }
+
+            const isNowCompleted = goal.isBoolean ? goal.current === 1 : goal.current >= goal.target;
+
+            if (!wasCompleted && isNowCompleted) {
+                showAchievement(goal);
+            }
+
+            saveData();
+            renderGoals();
+            updateFortress();
+            closeModal();
+        }
+
+        function showAchievement(goal) {
+            const popup = document.getElementById('achievementPopup');
+            const text = document.getElementById('achievementText');
+            text.textContent = `You've completed: ${goal.title}!`;
+            popup.classList.add('active');
+            
+            setTimeout(() => {
+                popup.classList.remove('active');
+            }, 4000);
+        }
+
+        function updateFortress() {
+            const layers = document.querySelectorAll('.fortress-layer');
+            let completedLayers = 0;
+            let totalProgress = 0;
+
+            for (let i = 1; i <= 4; i++) {
+                const layerGoals = goals.filter(g => g.layer === i);
+                const layerComplete = layerGoals.every(g => 
+                    g.isBoolean ? g.current === 1 : g.current >= g.target
+                );
+
+                const layerElement = document.querySelector(`[data-level="${i}"]`);
+                if (layerComplete) {
+                    layerElement.classList.remove('locked');
+                    layerElement.classList.add('unlocked');
+                    completedLayers++;
+                } else {
+                    layerElement.classList.add('locked');
+                    layerElement.classList.remove('unlocked');
+                }
+
+                // Calculate layer progress
+                const layerProgress = layerGoals.reduce((sum, g) => {
+                    return sum + (g.isBoolean ? (g.current === 1 ? 100 : 0) : (g.current / g.target * 100));
+                }, 0) / layerGoals.length;
+                
+                totalProgress += layerProgress;
+            }
+
+            const fortressLevel = Math.round(totalProgress / 4);
+            document.getElementById('fortressLevel').textContent = fortressLevel;
+        }
+
+        // Initialize
+        loadData();
+        updateAllocation();
+        updateSIPCalc();
+        updateQuickSummary();
+
+        // Click on fortress layers for info
+        document.querySelectorAll('.fortress-layer').forEach(layer => {
+            layer.addEventListener('click', function() {
+                const level = parseInt(this.dataset.level);
+                const layerGoals = goals.filter(g => g.layer === level);
+                const goalsList = layerGoals.map(g => g.title).join(', ');
+                alert(`Layer ${level} Goals: ${goalsList}\n\nComplete all goals in this layer to unlock it!`);
+            });
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
 </html>
